@@ -88,9 +88,9 @@ class ManageShoppingCartSpec : Spec({
                     }
                 ) { row ->
                     val traveler = newTraveler()
-                    val days = row[1] as Int
-                    val price = row[2] as Double
-                    val expected = row[3] as Double
+                    val days = row[0] as Int
+                    val price = row[1] as Double
+                    val expected = row[2] as Double
                     val repo = BookingRepository()
                     val rMngr = RoomManager()
                     repo.register(
