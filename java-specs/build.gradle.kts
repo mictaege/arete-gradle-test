@@ -2,11 +2,11 @@ import com.github.mictaege.arete_gradle.CatppuccinFrappeColors
 
 plugins {
     java
-    id("io.github.mictaege.arete") version "2026.8"
+    id("io.github.mictaege.arete")
 }
 
 group = "io.github.mictaege"
-version = "2026.8"
+version = rootProject.version
 
 repositories {
     mavenCentral()
@@ -19,7 +19,7 @@ java {
 
 dependencies {
     implementation(project(":app"))
-    testImplementation("io.github.mictaege:arete:2026.8")
+    testImplementation("io.github.mictaege:arete:${project.version}")
     testImplementation("org.hamcrest:hamcrest:3.0")
     testImplementation("com.google.guava:guava:33.7.2-jre")
     testImplementation("org.junit.jupiter:junit-jupiter-api:6.1.3")
