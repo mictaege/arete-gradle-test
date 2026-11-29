@@ -1,0 +1,12 @@
+# Changelog
+
+## 2026.9
+
+- Add kotlin-specs module with travel_agency_ktx Kotlin DSL reference specs
+- Migrate kotlin-specs from screenshots() DSL to registerExtension(ScreenshotExtension(...))
+- Exercise Kotlin DSL lifecycle hooks in ComplaintMediationSpec
+- Demo StepContext.attach and narrative attachments in BookingProcessSpec
+- Add @GithubRef composed annotation and use {0} placeholder in its url pattern
+- Enable markdownDocs in java-specs and kotlin-specs
+- Align travel_agency demo refs with Ref#project (Java and Kotlin)
+- Fix argument indices in ManageShoppingCartSpec table test
