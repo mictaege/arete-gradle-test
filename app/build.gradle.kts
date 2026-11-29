@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "io.github.mictaege"
-version = "2026.8"
+version = rootProject.version
 
 repositories {
     mavenCentral()
