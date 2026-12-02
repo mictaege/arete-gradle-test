@@ -1,15 +1,30 @@
-# Booking Process Spec
+---
+id: _1947279629186593381
+module: :java-specs
+package: com.github.mictaege.travel_agency
+class: BookingProcessSpec
+tags: [Accommodation, Traveller, Booking, Room, Payment-Service]
+refs: [arete-5, arete-6, arete-gradle-14, arete-gradle-16]
+seeAlso: []
+---
+# Booking Process Spec <a id="_1947279629186593381"></a>
 
-Refs: [5](https://github.com/mictaege/arete/issues/5), [6](https://github.com/mictaege/arete/issues/6), [14](https://github.com/mictaege/arete-gradle/issues/14), [16](https://github.com/mictaege/arete-gradle/issues/16)
+## Contents
+- [Scenario: Successful Booking](#scenario-successful-booking)
+- [Scenario: Unsecure Payment Method](#scenario-unsecure-payment-method)
+
+Tags: Accommodation, Traveller, Booking, Room, Payment-Service
+
+Refs: [arete-5](https://github.com/mictaege/arete/issues/5), [arete-6](https://github.com/mictaege/arete/issues/6), [arete-gradle-14](https://github.com/mictaege/arete-gradle/issues/14), [arete-gradle-16](https://github.com/mictaege/arete-gradle/issues/16)
 
 > Narrative:
-> > As a *traveler* I want to *select a payment method* so that I can *define which of my accounts will be charged*
-> - and I want that *the transaction is save* so that I could *be sure that my money is not lost*
-> - and I want to *receive a booking confirmation* so that I can *prove the booking has been made*
-> - and I want to *receive an invoice* so that I can *claim the expenses for tax purposes*.
-
+> As a *traveler* I want to *select a payment method* so that I can *define which of my accounts will be charged*
+> and I want that *the transaction is save* so that I could *be sure that my money is not lost*
+> and I want to *receive a booking confirmation* so that I can *prove the booking has been made*
+> and I want to *receive an invoice* so that I can *claim the expenses for tax purposes*.
+> 
 > As an *accommodation* I want that *the transaction is save* so that I could *be sure that I will receive the money*.
-
+> 
 
 ```plantuml
 @startuml
@@ -60,20 +75,22 @@ stop
 @enduml
 ```
 
-## Scenario: Successful Booking
-- **Given** Given a registered traveler
-- **When** When traveler checks out an offer
-- **Then** Then the accommodation offers some payment methods
-- **When** When traveler selects a secure payment method
-- **Then** Then the booking is confirmed
+## Scenario: Successful Booking <a id="_3880233229719250789"></a>
+
+Tags: Traveller
+- **Given** a registered traveler
+- **When** traveler checks out an offer
+- **Then** the accommodation offers some payment methods
+- **When** traveler selects a secure payment method
+- **Then** the booking is confirmed
 - **Then** And the traveler receives a confirmation
 - **Then** And the traveler receives an invoice
 
-## Scenario: Booking Process Interrupted
+## Scenario: Unsecure Payment Method <a id="2500650856037474134"></a>
 
-## Scenario: Unsecure Payment Method
-- **Given** Given a registered traveler
-- **When** When traveler checks out an offer
-- **Then** Then the accommodation offers some payment methods
-- **When** When traveler selects an unsecure payment method
-- **Then** Then the traveler receives an error message
+Tags: Accommodation, Traveller
+- **Given** a registered traveler
+- **When** traveler checks out an offer
+- **Then** the accommodation offers some payment methods
+- **When** traveler selects an unsecure payment method
+- **Then** the traveler receives an error message
