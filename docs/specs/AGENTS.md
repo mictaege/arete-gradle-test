@@ -17,3 +17,10 @@ requirements of the system, but it does not go into implementation details. It c
 differ from the actual implementation when behavioral changes were not kept in sync, so
 treat it as an entry point and context provider — not as the single source of truth.
 
+## Project semantics
+
+arete-gradle-test is the end-to-end test project of arete-gradle itself. It shows the usage of arete by a
+travel agency example. The travel agency example comes in two versions: one in Java and one in Kotlin.
+Both examples are semantically equivalent but are different in it's implementation. Because we have
+two different modules for the examples, there are also two different markdown specs in `docs/specs`, one
+for the Java and one for the Kotlin module which are semantically equivalent.
