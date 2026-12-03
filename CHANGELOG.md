@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.11
+
+- Regenerate living Markdown specs with full ref labels, anchors, TOC, tags/see-also, front matter and `specs.json`
+- markdown-docs: never overwrite an existing `AGENTS.md`
+
 ## 2026.10
 
 - Fix cross-family dependency versions: reference shared version via project.version instead of hardcoded literals (2026.9 POMs pointed at 2026.8)
