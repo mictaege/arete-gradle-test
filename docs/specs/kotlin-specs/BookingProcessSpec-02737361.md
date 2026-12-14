@@ -10,11 +10,9 @@ seeAlso: []
 # Booking Process Spec <a id="8266804780502737361"></a>
 
 ## Contents
-- [Scenario: Successful Booking](#scenario-successful-booking)
-- [Scenario: Booking Process Interrupted](#scenario-booking-process-interrupted)
-- [Scenario: Unsecure Payment Method](#scenario-unsecure-payment-method)
-
-Booking Process Spec
+- [Scenario: Booking Process Interrupted](#3650097911926115630)
+- [Scenario: Successful Booking](#3759572907902164311)
+- [Scenario: Unsecure Payment Method](#_8900223869183549375)
 
 Tags: Accommodation, Traveller, Booking, Room, Payment-Service
 
@@ -68,30 +66,30 @@ stop
 @enduml
 ```
 
-## Scenario: Successful Booking <a id="3759572907902164311"></a>
+## Scenario: Booking Process Interrupted <a id="3650097911926115630"></a>
+- **Given** a registered traveler
+- **When** traveler checks out an offer
+- **Then** the accommodation offers some payment methods
+- **When** traveler selects a secure payment method
+- **And** the booking is interrupted
+- **Then** the traveler receives an error message
 
-Successful Booking
+## Scenario: Successful Booking <a id="3759572907902164311"></a>
 
 Tags: Traveller
 - **Given** a registered traveler
 - **When** traveler checks out an offer
 - **Then** the accommodation offers some payment methods
-- **When** And traveler selects a secure payment method
-- **Then** And the booking is confirmed
-- **Then** And the traveler receives a confirmation
-- **Then** And the traveler receives an invoice
-
-## Scenario: Booking Process Interrupted <a id="3650097911926115630"></a>
-
-Booking Process Interrupted
+- **When** traveler selects a secure payment method
+- **Then** the booking is confirmed
+- **And** the traveler receives a confirmation
+- **And** the traveler receives an invoice
 
 ## Scenario: Unsecure Payment Method <a id="_8900223869183549375"></a>
-
-Unsecure Payment Method
 
 Tags: Accommodation, Traveller
 - **Given** a registered traveler
 - **When** traveler checks out an offer
 - **Then** the accommodation offers some payment methods
-- **When** And traveler selects an unsecure payment method
-- **Then** And the traveler receives an error message
+- **When** traveler selects an unsecure payment method
+- **Then** the traveler receives an error message

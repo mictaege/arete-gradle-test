@@ -10,8 +10,9 @@ seeAlso: []
 # Booking Process Spec <a id="_1947279629186593381"></a>
 
 ## Contents
-- [Scenario: Successful Booking](#scenario-successful-booking)
-- [Scenario: Unsecure Payment Method](#scenario-unsecure-payment-method)
+- [Scenario: Booking Process Interrupted](#4399948121125270879)
+- [Scenario: Successful Booking](#_3880233229719250789)
+- [Scenario: Unsecure Payment Method](#2500650856037474134)
 
 Tags: Accommodation, Traveller, Booking, Room, Payment-Service
 
@@ -75,6 +76,14 @@ stop
 @enduml
 ```
 
+## Scenario: Booking Process Interrupted <a id="4399948121125270879"></a>
+- **Given** a registered traveler
+- **When** traveler checks out an offer
+- **Then** the accommodation offers some payment methods
+- **When** traveler selects a secure payment method
+- **And** the booking is interrupted
+- **Then** the traveler receives an error message
+
 ## Scenario: Successful Booking <a id="_3880233229719250789"></a>
 
 Tags: Traveller
@@ -83,8 +92,8 @@ Tags: Traveller
 - **Then** the accommodation offers some payment methods
 - **When** traveler selects a secure payment method
 - **Then** the booking is confirmed
-- **Then** And the traveler receives a confirmation
-- **Then** And the traveler receives an invoice
+- **And** the traveler receives a confirmation
+- **And** the traveler receives an invoice
 
 ## Scenario: Unsecure Payment Method <a id="2500650856037474134"></a>
 
