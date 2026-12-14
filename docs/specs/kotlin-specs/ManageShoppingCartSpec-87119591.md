@@ -10,16 +10,14 @@ seeAlso: [com.github.mictaege.travel_agency_ktx.DisplayRoomDetailsSpec, com.gith
 # Manage Shopping Cart Spec <a id="1410205827087119591"></a>
 
 ## Contents
-- [Feature: Check Offers In Shopping Cart](#feature-check-offers-in-shopping-cart)
-- [Scenario: Show Room Details](#scenario-show-room-details)
-- [Scenario: Show The Total Costs Of An Offer](#scenario-show-the-total-costs-of-an-offer)
-- [Feature: Change Time Of Stay](#feature-change-time-of-stay)
-- [Scenario: Change Time Of Stay Successfully](#scenario-change-time-of-stay-successfully)
-- [Scenario: Change Time Of Stay Not Possible If Room Not Available](#scenario-change-time-of-stay-not-possible-if-room-not-available)
-- [Scenario: Check Out An Offer](#scenario-check-out-an-offer)
-- [Scenario: Remove Offer From Shopping Cart](#scenario-remove-offer-from-shopping-cart)
-
-Manage Shopping Cart Spec
+- [Feature: Change Time Of Stay](#_2327932045239747588)
+- [Feature: Check Offers In Shopping Cart](#7703271809007774366)
+- [Scenario: Change Time Of Stay Not Possible If Room Not Available](#_3333046853172107205)
+- [Scenario: Change Time Of Stay Successfully](#601747883922091994)
+- [Scenario: Check Out An Offer](#8839251350512168945)
+- [Scenario: Remove Offer From Shopping Cart](#7535346860885987353)
+- [Scenario: Show Room Details](#_4326763160575798640)
+- [Scenario: Show The Total Costs Of An Offer](#8266282006430154065)
 
 Tags: Traveller, Offer, Room
 
@@ -37,25 +35,37 @@ Traveler --> (Check out offer)
 @enduml
 ```
 
-## Feature: Check Offers In Shopping Cart <a id="7703271809007774366"></a>
+## Feature: Change Time Of Stay <a id="_2327932045239747588"></a>
 
-Check Offers In Shopping Cart
+### Scenario: Change Time Of Stay Not Possible If Room Not Available <a id="_3333046853172107205"></a>
+- **Given** a registered traveler
+- **And** some offers in the shopping cart
+- **And** the room is booked at other times
+- **When** selecting an offer
+- **And** the time of stay is changed to a time when the room is already booked
+- **Then** the change is rejected
+- **And** the offer remains unchanged
+
+### Scenario: Change Time Of Stay Successfully <a id="601747883922091994"></a>
+- **Given** a registered traveler
+- **And** some offers in the shopping cart
+- **When** selecting an offer
+- **And** the time of stay is changed
+- **Then** the time of stay should be changed in the shopping cart
+
+## Feature: Check Offers In Shopping Cart <a id="7703271809007774366"></a>
 
 ### Scenario: Show Room Details <a id="_4326763160575798640"></a>
 
-Show Room Details
-
-See also: `DisplayRoomDetailsSpec`
+See also: [Display Room Details Spec](./DisplayRoomDetailsSpec-10637542.md)
 - **Given** a registered traveler
-- **Given** And some offers in the shopping cart
+- **And** some offers in the shopping cart
 - **When** selecting an offer
 - **Then** the offers room details should be shown
 
 ### Scenario: Show The Total Costs Of An Offer <a id="8266282006430154065"></a>
-
-Show The Total Costs Of An Offer
 - **Given** a registered traveler
-- **Given** And some offers in the shopping cart
+- **And** some offers in the shopping cart
 - **When** selecting an offer
 - **Then** the total costs should be shown
 
@@ -65,47 +75,19 @@ Show The Total Costs Of An Offer
 - 3. Whole week) 7 days, 74.66 € per night => Total: 522.62 €
 - 4. Two weeks) 14 days, 69.99 € per night => Total: 979.86 €
 
-## Feature: Change Time Of Stay <a id="_2327932045239747588"></a>
-
-Change Time Of Stay
-
-### Scenario: Change Time Of Stay Successfully <a id="601747883922091994"></a>
-
-Change Time Of Stay Successfully
-- **Given** a registered traveler
-- **Given** And some offers in the shopping cart
-- **When** selecting an offer
-- **When** And the time of stay is changed
-- **Then** the time of stay should be changed in the shopping cart
-
-### Scenario: Change Time Of Stay Not Possible If Room Not Available <a id="_3333046853172107205"></a>
-
-Change Time Of Stay Not Possible If Room Not Available
-- **Given** a registered traveler
-- **Given** And some offers in the shopping cart
-- **Given** And the room is booked at other times
-- **When** selecting an offer
-- **When** And the time of stay is changed to a time when the room is already booked
-- **Then** the change is rejected
-- **Then** And the offer remains unchanged
-
 ## Scenario: Check Out An Offer <a id="8839251350512168945"></a>
-
-Check Out An Offer
 
 See also: [Booking Process Spec](./BookingProcessSpec-02737361.md)
 - **Given** a registered traveler
-- **Given** And some offers in the shopping cart
+- **And** some offers in the shopping cart
 - **When** selecting an offer
-- **When** And check it out
+- **And** check it out
 - **Then** the offer is checked out
-- **Then** And the shopping cart should not contain the offer anymore
+- **And** the shopping cart should not contain the offer anymore
 
 ## Scenario: Remove Offer From Shopping Cart <a id="7535346860885987353"></a>
-
-Remove Offer From Shopping Cart
 - **Given** a registered traveler
-- **Given** And some offers in the shopping cart
+- **And** some offers in the shopping cart
 - **When** selecting an offer
-- **When** And remove from shopping cart
+- **And** remove from shopping cart
 - **Then** the shopping cart should not contain the offer anymore
