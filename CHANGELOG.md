@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12
+
+- Regenerated Markdown specs via generateMarkdownDocs; markdownDocs DSL flag removed
+
 ## 2026.11
 
 - Regenerate living Markdown specs with full ref labels, anchors, TOC, tags/see-also, front matter and `specs.json`
